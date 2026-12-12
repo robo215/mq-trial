@@ -1,5 +1,5 @@
 # Trial CI for the gitea-mq merge-queue test: six trivial checks named like FTek's.
-# A PR fails "Backend build and tests" when it contains a file named FAIL (used to test ejection from a batch).
+# A PR fails "Backend build and tests" when it contains FAIL, or both x.txt and y.txt (used to test ejection from a batch).
 name: ci
 on:
   pull_request:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: test ! -e FAIL
+      - run: test ! -e FAIL && ! { [ -e x.txt ] && [ -e y.txt ]; }
   frontend:
     name: Frontend build and tests
     runs-on: ubuntu-latest
