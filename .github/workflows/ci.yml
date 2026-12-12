@@ -30,12 +30,12 @@ jobs:
     steps:
       - run: echo ok
   security:
-    name: Security scans (secrets, code)
+    name: Security scans
     runs-on: ubuntu-latest
     steps:
       - run: echo ok
   browser:
-    name: Browser tests (user acceptance, accessibility)
+    name: Browser tests
     runs-on: ubuntu-latest
     steps:
       - run: sleep 60
